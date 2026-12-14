@@ -901,7 +901,7 @@ $("svcList").addEventListener("change", function (e) {
 });
 function fillSettings() {
   svcDraft = (Array.isArray(settings.services) && settings.services.length ? settings.services : DEFAULT_SERVICES).map(function (s) {
-    return { id: s.id, name: s.name, from: Number(s.from), to: Number(s.to), active: s.active !== false };
+    return { id: s.id, name: (s.id === "tiffin" && /^tiffin$/i.test(String(s.name).trim())) ? "Morningbites" : s.name, from: Number(s.from), to: Number(s.to), active: s.active !== false };
   });
   renderServices();
   $("sName").value = settings.shopName || "";
